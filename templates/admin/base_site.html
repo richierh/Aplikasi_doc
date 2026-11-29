@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+
+{% load static %}
+
+{% block title %}
+   Setup - Pasukan Apps
+{% endblock %}
+
+{% block branding %}
+    <div id="site-name">
+        <a href="{% url 'admin:index' %}">
+            <!-- <img
+                src="/media/logo.png"
+                alt="DKJ"
+                style="
+                    height: 38px;
+                    width: auto;
+                    vertical-align: middle;
+                    margin-right: 10px;
+                "
+            > -->
+            PASUKAN APPS ADMINISTRATION
+        </a>
+    </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

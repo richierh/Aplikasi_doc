@@ -1,0 +1,17 @@
+[project]
+name = "aplikasi-doc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12.12"
+dependencies = [
+    "autopep8>=2.3.2",
+    "django>=4.2",
+    "djlint>=1.46.4",
+    "pillow>=10.0",
+    "psycopg2>=2.9.13",
+    "psycopg2-binary>=2.9.13",
+    "reportlab>=4.0",
+    "ruff>=0.16.10",
+    "whitenoise>=6.12.0",
+]

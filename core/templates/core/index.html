@@ -1,0 +1,834 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+
+<head>
+<meta charset="utf-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#eef2f5">
+
+<title>Pasukan Apps</title>
+
+<link
+    rel="icon"
+    type="image/png"
+    href="/media/logo.png"
+>
+
+<link
+    rel="stylesheet"
+    href="{% static 'core/app.css' %}"
+>
+</head>
+
+<body>
+
+<div id="splash">
+    <div class="logo-box">
+
+        <img
+            src="/media/logo.png"
+            alt="Dunia Kimia Jaya"
+            class="splash-logo"
+        >
+
+        <div class="logo-sub">
+            DUNIA KIMIA JAYA
+        </div>
+
+    </div>
+
+    <h1>PASUKAN APPS</h1>
+
+    <p>
+        PAKAR SUSUN &amp; AMANKAN BARANG
+    </p>
+</div>
+
+
+<div id="loading" hidden>
+    <div class="spin"></div>
+    <span id="loadingText">
+        MEMPROSES DOKUMEN...
+    </span>
+</div>
+
+
+<div id="toast" hidden></div>
+
+
+<header class="head">
+    <h1>PASUKAN APPS</h1>
+    <p>PAKAR SUSUN &amp; AMANKAN BARANG</p>
+</header>
+
+
+<nav class="tabs">
+
+    <button
+        class="tab on"
+        data-tab="form"
+    >
+        FORM
+    </button>
+
+    <button
+        class="tab"
+        data-tab="pic"
+    >
+        MASTER PIC
+    </button>
+
+    <button
+        class="tab"
+        data-tab="hist"
+    >
+        HISTORY
+
+        <span
+            id="badge"
+            class="badge"
+            hidden
+        >
+            0
+        </span>
+
+    </button>
+
+</nav>
+
+
+<!-- =====================================================
+FORM
+===================================================== -->
+
+<main
+    id="tab-form"
+    class="pane"
+>
+
+    <div
+        id="editBanner"
+        class="banner"
+        hidden
+    >
+        <span id="editName"></span>
+
+        <button
+            id="cancelEdit"
+            type="button"
+        >
+            Batal
+        </button>
+    </div>
+
+
+    <section class="card">
+
+        <div class="card-h">
+
+            <h2>
+                INFORMASI PENGIRIMAN
+            </h2>
+
+            <button
+                id="resetForm"
+                class="link-red"
+                type="button"
+            >
+                Reset Form
+            </button>
+
+        </div>
+
+
+        <div
+            class="seg"
+            id="kindSeg"
+        >
+
+            <button
+                data-kind="OUT"
+                class="on"
+                type="button"
+            >
+                OUTBOUND
+            </button>
+
+            <button
+                data-kind="IN"
+                type="button"
+            >
+                INBOUND
+            </button>
+
+        </div>
+
+
+<div class="customer-field">
+
+    <label class="f">
+
+        <span id="partyLabel">
+            CUSTOMER NAME *
+        </span>
+
+        <div class="customer-input-wrap">
+
+            <input
+                id="party_name"
+                placeholder="PT. NAMA CUSTOMER"
+                autocomplete="off"
+            >
+
+            <button
+                id="addPartyBtn"
+                type="button"
+                class="customer-add-btn"
+            >
+                +
+            </button>
+
+        </div>
+
+    </label>
+
+    <div
+        id="partySuggestions"
+        class="customer-suggestions"
+        hidden
+    ></div>
+
+</div>
+
+
+        <div class="row">
+
+            <label class="f">
+
+                <span>DATE *</span>
+
+                <input
+                    id="date"
+                    type="date"
+                >
+
+            </label>
+
+
+            <label class="f">
+
+                <span>NO DOCUMENT *</span>
+
+                <input
+                    id="no_document"
+                    placeholder="31590..."
+                    inputmode="numeric"
+                >
+
+            </label>
+
+        </div>
+
+
+        <div class="row">
+
+            <label class="f">
+
+                <span>VEHICLE TYPE *</span>
+
+                <select id="vehicle_type"></select>
+
+            </label>
+
+
+            <label class="f">
+
+                <span>
+                    VEHICLE NO (NOPOL) *
+                </span>
+
+                <input
+                    id="vehicle_no"
+                    placeholder="B 1234 ABC"
+                    autocapitalize="characters"
+                    autocomplete="off"
+                >
+
+            </label>
+
+        </div>
+
+
+        <label
+            class="f"
+            id="containerWrap"
+            hidden
+        >
+
+            <span>NO CONTAINER *</span>
+
+            <input
+                id="no_container"
+                placeholder="ABCD1234567"
+                autocapitalize="characters"
+                autocomplete="off"
+            >
+
+        </label>
+
+
+        <div class="row">
+
+            <label class="f">
+
+                <span>PLANT *</span>
+
+                <select id="plant"></select>
+
+            </label>
+
+
+            <label class="f">
+
+                <span>WAREHOUSE PIC *</span>
+
+                <select id="pic"></select>
+
+            </label>
+
+        </div>
+<div class="customer-field">
+
+    <label class="f">
+
+        <span>
+            TRANSPORTER *
+        </span>
+
+        <div class="customer-input-wrap">
+
+            <input
+                id="transporter"
+                placeholder="TRANSPORTER"
+                autocomplete="off"
+            >
+
+            <button
+                id="addTransporterBtn"
+                type="button"
+                class="customer-add-btn"
+            >
+                +
+            </button>
+
+        </div>
+
+    </label>
+
+    <div
+        id="transporterSuggestions"
+        class="customer-suggestions"
+        hidden
+    ></div>
+
+</div>
+    </section>
+
+
+    <h3 class="sec">
+        DOKUMENTASI FOTO
+    </h3>
+
+
+    <div
+        id="photoGrid"
+        class="grid"
+    ></div>
+
+
+    <div class="save-actions">
+
+        <button
+            id="draftBtn"
+            class="draft-btn"
+            type="button"
+        >
+            💾 SIMPAN DRAFT
+        </button>
+
+        <button
+            id="saveBtn"
+            class="primary"
+            type="button"
+        >
+            SIMPAN &amp; SELESAI
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+MASTER PIC
+===================================================== -->
+
+<main
+    id="tab-pic"
+    class="pane"
+    hidden
+>
+
+    <div class="card-h">
+
+        <h3 class="sec nomargin">
+            DAFTAR PIC &amp; TTD
+        </h3>
+
+        <button
+            id="addPic"
+            class="mini-primary"
+            type="button"
+        >
+            + TAMBAH PIC
+        </button>
+
+    </div>
+
+    <div
+        id="picList"
+        class="pics"
+    ></div>
+
+</main>
+
+
+<!-- =====================================================
+HISTORY
+===================================================== -->
+
+<main
+    id="tab-hist"
+    class="pane"
+    hidden
+>
+
+    <div
+        class="seg big"
+        id="histSeg"
+    >
+
+        <button
+            data-kind="IN"
+            type="button"
+        >
+            INBOUND
+        </button>
+
+        <button
+            data-kind="OUT"
+            class="on"
+            type="button"
+        >
+            OUTBOUND
+        </button>
+
+    </div>
+
+
+    <div
+        id="histList"
+    ></div>
+
+</main>
+
+
+<!-- =====================================================
+BOTTOM SELECTED
+===================================================== -->
+
+<div
+    id="selBar"
+    class="selbar"
+    hidden
+>
+
+    <span id="selCount"></span>
+ <!-- <button id="emailBtn">
+    📧 KIRIM EMAIL
+</button> -->
+    <button
+        id="shareBtn"
+        type="button"
+    >
+        📤 Bagikan
+    </button>
+
+    <button
+        id="zipBtn"
+        type="button"
+    >
+        🗜 ZIP
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+PHOTO SOURCE MODAL
+===================================================== -->
+
+<div
+    id="photoSourceModal"
+    class="modal"
+    hidden
+>
+
+    <div class="sheet">
+
+        <h3>
+            PILIH SUMBER FOTO
+        </h3>
+
+        <p
+            id="photoSourceLabel"
+            class="source-label"
+        ></p>
+
+
+        <button
+            id="openCameraBtn"
+            class="source-btn"
+            type="button"
+        >
+            📷 AMBIL FOTO DENGAN KAMERA
+        </button>
+
+
+        <button
+            id="openGalleryBtn"
+            class="source-btn"
+            type="button"
+        >
+            🖼 PILIH DARI GALERI
+        </button>
+
+
+        <button
+            id="photoSourceCancel"
+            class="ghost source-cancel"
+            type="button"
+        >
+            BATAL
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+CAMERA MODAL
+===================================================== -->
+
+<div
+    id="cameraModal"
+    class="camera-modal"
+    hidden
+>
+
+    <video
+        id="cameraVideo"
+        autoplay
+        playsinline
+        muted
+    ></video>
+
+
+    <div class="camera-top">
+
+        <button
+            id="cameraClose"
+            class="camera-close"
+            type="button"
+        >
+            ✕
+        </button>
+
+        <div
+            id="cameraSlotLabel"
+            class="camera-slot-label"
+        >
+            FOTO
+        </div>
+
+    </div>
+
+
+    <div class="camera-overlay">
+
+        <div
+            id="cameraPhotoLabel"
+            class="camera-photo-label"
+        >
+            FOTO TAMPAK DEPAN
+        </div>
+
+        <div
+            id="cameraDateTime"
+            class="camera-date-time"
+        >
+            29/09/2026 17:00:00
+        </div>
+
+    </div>
+
+
+    <div class="camera-bottom">
+
+        <button
+            id="switchCamera"
+            class="camera-side-btn"
+            type="button"
+        >
+            🔄
+        </button>
+
+
+        <button
+            id="takePhoto"
+            class="shutter"
+            type="button"
+        >
+            <span></span>
+        </button>
+
+
+        <div class="camera-side-placeholder"></div>
+
+    </div>
+
+
+    <canvas
+        id="cameraCanvas"
+        hidden
+    ></canvas>
+
+</div>
+
+
+<!-- =====================================================
+GALLERY INPUT
+===================================================== -->
+
+<input
+    id="galleryInput"
+    type="file"
+    accept="image/*"
+    hidden
+>
+
+<!-- =====================================================
+CUSTOMER / SUPPLIER MODAL
+===================================================== -->
+
+<div
+    id="partyModal"
+    class="modal"
+    hidden
+>
+
+    <div class="sheet">
+
+        <h3 id="partyModalTitle">
+            Tambah Customer
+        </h3>
+
+
+        <label class="f">
+
+            <span id="partyModalLabel">
+                CUSTOMER NAME
+            </span>
+
+            <input
+                id="partyNameInput"
+                autocomplete="off"
+                placeholder="PT. NAMA CUSTOMER"
+            >
+
+        </label>
+
+
+        <div class="row">
+
+            <button
+                id="partyCancel"
+                class="ghost"
+                type="button"
+            >
+                Batal
+            </button>
+
+
+            <button
+                id="partySave"
+                class="primary sm"
+                type="button"
+            >
+                Simpan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+TRANSPORTER MODAL
+===================================================== -->
+
+<div
+    id="transporterModal"
+    class="modal"
+    hidden
+>
+
+    <div class="sheet">
+
+        <h3 id="transporterModalTitle">
+            Tambah Jenis Transporter
+        </h3>
+
+        <label class="f">
+
+            <span>
+                JENIS TRANSPORTER
+            </span>
+
+            <input
+                id="transporterNameInput"
+                autocomplete="off"
+                placeholder="PT. NAMA TRANSPORTER"
+            >
+
+        </label>
+
+        <div class="row">
+
+            <button
+                id="transporterCancel"
+                class="ghost"
+                type="button"
+            >
+                Batal
+            </button>
+
+            <button
+                id="transporterSave"
+                class="primary sm"
+                type="button"
+            >
+                Simpan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+PIC MODAL
+===================================================== -->
+
+<div
+    id="picModal"
+    class="modal"
+    hidden
+>
+
+    <div class="sheet">
+
+        <h3 id="picModalTitle">
+            Tambah PIC
+        </h3>
+
+
+<label class="f">
+
+    <span>NAMA PIC</span>
+
+    <input
+        id="picName"
+        autocomplete="off"
+    >
+
+</label>
+
+        <div class="f">
+
+            <span>
+                TANDA TANGAN
+                <em id="sigHint"></em>
+            </span>
+
+
+            <canvas
+                id="sigPad"
+                width="600"
+                height="240"
+            ></canvas>
+
+
+            <button
+                id="sigClear"
+                class="ghost"
+                type="button"
+            >
+                Hapus goresan
+            </button>
+
+        </div>
+
+
+        <div class="row">
+
+            <button
+                id="picCancel"
+                class="ghost"
+                type="button"
+            >
+                Batal
+            </button>
+
+
+            <button
+                id="picSave"
+                class="primary sm"
+                type="button"
+            >
+                Simpan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{{ config|json_script:"config" }}
+
+<script
+    src="{% static 'core/app.js' %}"
+></script>
+
+</body>
+</html>
